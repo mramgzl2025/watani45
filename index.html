@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>وطني يضيء</title>
+<meta name="claude:search" content="لعبة تعليمية تربط دروس علم البيئة بأماكن حقيقية في المملكة. تبدأ خريطة المملكة مظلمة، وكل مكان ينادي الطالبة بمشكلة قصيرة تحلها بما تعلمته فيضيء مكانه. تتنافس الشعب على إضاءة الخريطة كاملة. خريطة ليلية خضراء بمشاهد مرسومة متحركة.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#05251f;--n2:#0b3a31;--n3:#125246;--l:#ffeec2;--w:#fff;--co:#ff7a62;--ink:#0c2b25}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--n);color:var(--w);font:500 17px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}p{margin:0}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:14px;padding:9px 20px}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.go{background:var(--l);color:var(--ink)}.go:hover{background:#fff}.alt{background:var(--n3)}
+.w{max-width:1240px;margin:auto;padding-inline:max(3vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(16px,3vw,44px);align-items:center;padding-block:18px 30px}
+#map{display:block;width:100%;height:auto;overflow:visible}
+h1{font-size:clamp(46px,7vw,84px);color:var(--l);line-height:1}
+.side{display:grid;gap:18px}.side>p{font-size:18px}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cls button{background:var(--n3);padding:8px 14px}.cls [aria-pressed=true]{background:var(--l);color:var(--ink)}
+.cnt{display:flex;align-items:center;gap:14px;font-size:18px}.cnt b{font:400 58px/1 Lalezar,Tahoma,sans-serif;color:var(--l)}
+#call{background:var(--w);color:var(--ink);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:center}#call img{width:64px;height:64px;grid-row:1/3}#call .go{grid-column:1/-1;background:var(--n3);color:#fff;font-size:18px;margin-top:8px}
+.pin{cursor:pointer}.pin text{font:700 25px "Readex Pro",Tahoma,sans-serif;fill:#fff;paint-order:stroke;stroke:#05251f;stroke-width:7px;stroke-linejoin:round}.pin .r{fill:none;stroke:var(--co);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:rg 2.2s ease-out infinite}.pin.on .r{display:none}.pin:focus-visible{outline:none}.pin:focus-visible .hit{stroke:var(--co);stroke-width:5}
+@keyframes rg{from{transform:scale(.5);opacity:1}to{transform:scale(1.9);opacity:0}}
+.glow{transition:opacity 1.8s}.new{animation:lt 1.8s ease-out}@keyframes lt{from{opacity:0;r:0}}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);padding-top:14px}.side{display:contents}.side>div:first-child{order:-2}.side>p{order:-1;font-size:16px}h1{font-size:50px}.pin text{font-size:34px;stroke-width:9px}#mapw{margin-inline:-10px}}
+#call form{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;gap:10px}#call form strong,#call form .go{grid-column:1/-1}select,input{font:inherit;min-height:50px;padding:8px 12px;border:2px solid #9dbdb2;border-radius:12px;background:#fff;color:var(--ink);width:100%}#call .lk{background:none;color:#0c6b54;grid-column:1/-1;justify-self:start;min-height:44px;padding:4px 0;text-decoration:underline}
+.pin.shut .r{display:none}.pin.shut{opacity:.6;cursor:default}
+#bn{position:absolute;top:10px;left:max(3vw,16px);font-size:15px;color:#cfe5dc}
+@media(max-width:820px){.side #call{order:-1}}
+</style>
+<a id="bn" href="#board">لوحة المعلمة</a><div id="home">
+<main class="w top">
+<div id="mapw"><svg id="map" viewBox="0 0 1000 850" role="group" aria-label="خريطة المملكة، كل مكان عليها درس"></svg></div>
+<div class="side"><div><h1>وطني يضيء</h1></div>
+<p>أماكن من وطنكِ تناديكِ. ساعديها بما تعلّمتِه في علم البيئة. لكِ مشاركة واحدة في كل درس، والمكان يضيء عندما تجيب <b id="nd">١٥</b> طالبة من شعبتكِ إجابة صحيحة.</p>
+<div class="cnt"><b id="n"></b><span id="nt"></span></div>
+<div id="call"></div>
+<div><strong>خريطة الشعبة</strong><div class="cls" id="cls"></div></div></div>
+</main>
+<style>
+.race{background:var(--n2)}.race .w,.les .w{padding-block:clamp(26px,4vw,48px)}h2{font-size:clamp(30px,4vw,42px);color:var(--l)}
+#race{display:grid;gap:12px;margin-top:16px}#race>div{display:grid;grid-template-columns:76px 1fr 84px;gap:12px;align-items:center;font-weight:700}#race i{display:flex;gap:4px;height:30px}#race i u{flex:1;border-radius:6px;background:var(--n);}#race i u.f{background:var(--l)}
+#ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 30px;margin-top:18px}#ch h3{font-size:23px;margin-bottom:8px}
+#ch button{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;width:100%;text-align:start;background:var(--n2);margin-bottom:8px;padding:8px 14px 8px 12px;line-height:1.45}#ch button:hover{background:var(--n3)}#ch img{width:42px;height:42px}#ch small{display:block;font-size:14px;font-weight:500;color:#cfe5dc}#ch em{font-style:normal;font-size:14px;color:#ffb3a4}#ch .on em{color:var(--l)}
+.les .f{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:26px;font-size:15px;color:#cfe5dc}
+</style>
+<section class="race"><div class="w"><h2>أي شعبة تضيء الوطن أولًا؟</h2><div id="race"></div></div></section>
+<section class="les"><div class="w"><h2>النداءات حسب دروس الكتاب</h2><div id="ch"></div>
+<div class="f"><span>الشخصيات والمواقف متخيّلة للتدريب، والأماكن حقيقية.<br>فكرة وتصميم: المعلمة مديحه علي العبيدي، الثانوية الخامسة والأربعون</span></div></div></section>
+</div>
+<style>
+#board{background:#fff;color:var(--ink);min-height:100vh}#board .w{padding-block:60px 50px;display:grid;gap:18px;align-content:start}#board h2{color:var(--ink)}#board .cls button{background:#e6f1ec}#board .cls [aria-pressed=true]{background:var(--ink);color:#fff}#board .go{background:#0c6b54;color:#fff}#board .alt{background:#e6f1ec}
+#lg{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}#lg input{flex:1 1 180px}
+.pl{display:grid;grid-template-columns:1fr 130px auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid #e6f1ec}.pl small{display:block;color:#3f625a}.pl b{font-size:19px}.pl .bts{justify-content:end}.nm{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px}.nm span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.nm button{min-height:40px;padding:4px 12px;font-size:15px;background:#fff2c9}.nm h3{grid-column:1/-1;font-size:22px;margin-top:10px}
+.sw{background:#ffdfd8}.sw[aria-pressed=true]{background:#0c6b54;color:#fff}@media(max-width:640px){.pl{grid-template-columns:1fr auto}.pl .bts{grid-column:1/-1;justify-content:start}}
+</style>
+<section id="board" hidden><div class="w"><div class="bts"><a href="#" style="color:#0c6b54;font-weight:700">رجوع إلى الخريطة</a></div><h2>لوحة المعلمة</h2><form id="lg"><input id="tc" type="password" inputmode="numeric" placeholder="رقم المعلمة" aria-label="رقم المعلمة" autocomplete="off"><button class="go">دخول</button></form><p id="be" role="status"></p><div id="bo" hidden></div></div></section>
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(900px,100vw);max-width:100vw;max-height:100dvh;background:#fff;color:var(--ink);border-radius:24px;overflow:auto}dialog::backdrop{background:#021410d9}
+#st{position:relative;background:#0b3a31;overflow:hidden}#st svg{display:block;width:100%;height:clamp(200px,45vh,416px)}
+#st .dk{transition:opacity 1.4s}.ok .dk{opacity:0}.h{opacity:0;transition:opacity 1s .3s}.ok .h{opacity:1}.b{transition:opacity .8s}.ok .b{opacity:0}.x{opacity:0;transition:opacity .4s}.no .x{opacity:1}
+.fl{animation:fl 3.4s ease-in-out infinite alternate}@keyframes fl{from{transform:translateY(-7px)}to{transform:translateY(7px)}}.ok .go1{transform:translateX(var(--dx));transition:transform 3s ease-in-out .4s}
+#cl{position:absolute;top:12px;inset-inline-end:12px;background:#fff;color:var(--ink);box-shadow:0 2px 0 #0003}
+#pl{position:absolute;top:12px;inset-inline-start:12px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 16px;font-weight:700}
+.bd{padding:18px clamp(16px,3vw,32px) 26px;display:grid;gap:16px}
+.say{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start}.say img{width:76px;height:76px}.say small{font-size:15px;color:#3f625a;display:block}.say p{font-size:20px;line-height:1.65}
+.bd h3{font-size:25px}#op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}#op button{background:#e6f1ec;display:flex;gap:12px;align-items:center;text-align:start;min-height:84px;line-height:1.5}#op button:hover{background:#d3e8de}#op img{width:52px;height:52px;flex:none}#op button.bad{background:#ffdfd8}#op [aria-pressed=true]{background:#ffe59c}
+#op .num{background:var(--ink);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none;margin-inline-start:auto}
+.rg{grid-column:1/-1;display:grid;gap:10px}.rg output{font:400 34px/1.2 Lalezar,Tahoma,sans-serif}input[type=range]{width:100%;height:44px;accent-color:#0c7a5e}
+#ms{border-radius:16px;padding:14px 18px;background:#ffdfd8;font-weight:700}
+#rg{font-weight:700;font-size:19px}#dn{display:grid;gap:14px}#dn .k{background:#fff2c9;border-radius:18px;padding:16px 20px}#dn h3{font-size:30px}#dn .k strong{display:block}.bts{display:flex;flex-wrap:wrap;gap:12px}.bts .go{background:#0c6b54;color:#fff;font-size:19px}.bts .go:hover{background:#084d3c}
+@media(max-width:600px){dialog{border-radius:0;height:100dvh}.say{grid-template-columns:58px 1fr}.say img{width:58px;height:58px}.say p{font-size:18px}#op button{min-height:64px}}
+</style>
+<dialog id="dg" aria-labelledby="pl"><div id="st"></div><div class="bd" id="bd"></div></dialog>
+<script>
+{
+const G="M806,694L795,696L785,697L774,699L760,701L749,702L733,705L719,707L706,709L693,710L681,712L675,714L667,718L654,724L642,731L636,734L629,742L626,747L619,754L615,760L609,767L607,773L603,783L600,785L595,788L590,791L582,790L578,784L573,778L571,776L569,776L562,776L552,777L542,776L529,775L518,774L512,773L504,769L502,768L500,768L492,768L482,768L473,769L465,769L456,770L453,771L449,771L447,772L445,773L443,772L440,772L436,771L434,768L431,766L429,765L426,764L423,764L420,765L418,767L413,771L413,773L415,776L414,777L411,779L411,783L410,785L410,791L411,795L413,797L413,799L412,803L409,804L407,808L406,809L404,811L395,818L395,814L392,808L392,804L391,800L389,797L384,794L384,790L381,786L377,782L374,776L373,768L362,757L349,747L344,741L338,729L334,720L325,709L325,705L323,700L321,695L320,690L311,671L308,668L306,664L305,660L304,658L298,655L292,647L274,634L265,633L258,628L253,622L247,612L238,600L230,584L232,578L232,574L230,567L227,562L225,557L227,549L227,541L229,537L230,532L228,522L226,517L226,514L223,512L220,508L223,508L218,503L216,500L215,493L212,488L205,475L202,468L194,458L185,451L180,448L177,445L173,445L168,440L165,440L160,440L155,431L151,424L144,414L146,411L148,407L147,401L146,397L143,390L133,373L130,370L125,368L123,360L122,353L115,350L103,325L96,317L93,311L85,302L81,292L73,283L66,268L55,253L50,250L39,249L34,248L30,251L30,247L33,241L37,229L38,218L45,186L54,187L62,189L73,191L85,193L92,194L94,194L104,186L113,178L118,170L123,161L125,159L133,158L145,155L157,153L158,152L161,145L164,136L165,135L166,135L175,130L180,127L172,118L165,110L158,100L151,93L141,82L134,75L146,72L158,68L171,64L186,60L198,56L215,51L224,48L225,48L232,42L242,43L257,46L271,48L287,51L292,54L306,63L316,68L327,75L341,83L351,89L363,96L373,105L385,115L398,127L409,136L424,148L439,160L454,172L465,182L480,194L481,194L496,195L516,197L536,199L554,201L562,199L571,200L582,202L589,203L603,204L607,212L608,218L609,223L613,228L622,228L630,227L640,227L648,227L650,232L651,237L656,248L663,257L664,260L665,265L664,267L664,269L668,273L677,278L680,279L683,280L680,283L685,290L691,296L697,298L705,307L717,314L724,322L723,322L721,321L719,320L718,321L718,325L719,329L722,332L726,335L727,340L724,350L723,350L722,349L720,349L719,350L721,357L723,363L726,367L728,374L730,377L738,384L740,390L742,400L747,406L750,411L753,415L756,420L759,425L761,426L763,426L766,426L770,425L774,424L777,426L780,426L781,428L779,430L776,437L780,438L783,439L786,440L788,440L788,441L788,448L789,450L790,452L793,455L795,459L798,462L800,465L802,468L805,471L807,474L810,478L812,481L815,484L817,487L820,490L822,494L825,497L827,500L830,503L832,506L835,506L837,506L840,507L845,508L852,508L860,510L869,511L879,512L889,513L899,515L908,516L917,517L925,518L932,519L938,520L941,520L942,520L946,521L946,521L949,517L952,522L955,527L959,533L963,540L967,546L970,551L968,556L966,561L965,566L963,572L962,577L960,582L958,588L957,593L955,598L953,604L952,609L950,614L948,619L947,625L945,630L943,635L942,641L940,647L935,649L928,651L920,654L912,657L904,660L897,662L889,665L881,668L874,670L866,673L858,676L851,679L843,681L835,684L827,687L820,689L812,692Z",SP=Object.fromEntries(Object.entries({"a1":"woman-with-headscarf-medium-light","a2":"woman-with-headscarf-light","a3":"woman-with-headscarf-medium","monkey":"monkey","lizard":"lizard","turtle":"turtle","fish":"tropical-fish","fish2":"blowfish","beetle":"beetle","tree":"deciduous-tree","ever":"evergreen-tree","seed":"seedling","fire":"fire","anchor":"anchor","drop":"droplet","coral":"coral","bee":"honeybee","fox":"fox","palm":"palm-tree","leaf":"fallen-leaf","herb":"herb","germ":"microbe","buoy":"ring-buoy","car":"automobile","flower":"blossom","house":"houses","rock":"rock","wood":"wood","shield":"shield","sun":"sun","scope":"telescope","spray":"lotion-bottle","food":"sandwich","lock":"locked","can":"shopping-bags","flam":"flamingo","bird":"bird","school":"school","eld":"old-woman-medium-light","equal":"balance-scale"}).map(([k,v])=>[k,"https://api.iconify.design/fluent-emoji/"+v+".svg"]));
+const pyr=`<rect x="250" y="34" width="250" height="196" rx="14" fill="#fff"/>${[[24,'كبار السن'],[50,''],[84,''],[122,''],[164,'أطفال']].map(([w,t],i)=>`<rect x="${375-w/1.6}" y="${50+i*30}" width="${w*1.25}" height="25" rx="5" fill="${i<1?'#8a6bbf':i<4?'#0c8a6c':'#ff7a62'}"/>`).join('')}<text x="375" y="221" text-anchor="middle" font-size="17" font-weight="700" fill="#0c2b25">الأطفال في القاعدة</text>`;
+const L=[
+{id:'sharaan',xy:[177,326],n:'العلا',ls:'المخلوقات الحية وعلاقاتها المتبادلة',c:0,who:'حارسة محمية',a:'a1',ic:'bee',bg:'desert',
+say:'أشجار الطلح عندنا تزهر كل موسم، لكن بذورها صارت قليلة! رشّ أحدهم مبيدًا قرب المكان، ولم أعد أسمع طنين النحل.',q:'ما الذي يعيد الحياة إلى المكان؟',t:'pick',
+o:[['نوقف الرش ونعيد خلايا النحل',1,'','bee'],['نسقي الأشجار ماءً أكثر',0,'الماء لا ينقل حبوب اللقاح. من كان يفعل ذلك؟','drop'],['نقطف الأزهار لنخفف عن الشجرة',0,'بدون أزهار لن تتكوّن بذور أصلًا.','flower']],
+why:'النحل يأخذ الرحيق، والشجرة تُلقَّح. هذه علاقة تبادل منفعة: يستفيد منها النوعان، وإذا غاب أحدهما تضرر الآخر.',me:'لا أستخدم المبيدات في حديقتنا بدون حاجة.',
+s:[['tree',90,130,190],['tree',560,110,210],['flower',150,170,44,'h'],['flower',620,160,48,'h'],['flower',690,190,40,'h'],['bee',300,120,64,'h fl'],['bee',430,70,54,'h fl'],['bee',520,180,48,'h fl'],['spray',385,240,80,'b']]},
+{id:'rub',xy:[718,633],n:'الربع الخالي',ls:'انتقال الطاقة في النظام البيئي',c:0,who:'باحثة ميدانية',a:'a2',ic:'fox',bg:'dune',
+say:'أحصيت نباتات كثيرة وخنافس كثيرة، ولم أجد إلا ثعلبين! أحتاج أن أشرح لفريقي طريق الطاقة حتى يفهموا السبب.',q:'رتّبي طريق الطاقة: من يبدأ؟',t:'order',
+o:[['نبات الغضا','herb'],['خنفساء تأكل النبات','beetle'],['سحلية تأكل الخنفساء','lizard'],['ثعلب يأكل السحلية','fox']],no:'الطاقة تبدأ من المنتجات، ثم تنتقل إلى من يأكلها. ابدئي من جديد.',
+why:'في كل انتقال يُفقد نحو \u2066%٩٠\u2069 من الطاقة، ويصل نحو \u2066%١٠\u2069 فقط. لذلك يكون عدد المفترسات في القمة قليلًا دائمًا.',me:'لا أصطاد حيوانًا بريًا، فكل حلقة تحمل ما بعدها.',
+s:[['herb',610,190,100],['herb',90,215,90],['herb',170,235,70],['herb',700,225,70],['beetle',500,260,52,'h'],['beetle',560,290,44,'h'],['lizard',380,240,84,'h'],['fox',250,215,110,'h']]},
+{id:'ahsa',xy:[700,385],n:'الأحساء',ls:'تدوير المواد',c:0,who:'مزارعة نخيل',a:'a3',ic:'palm',bg:'farm',
+say:'السعف والتمر الساقط يملآن مزرعتي، وتربتي تضعف سنة بعد سنة. جارتي تقول: احرقيها! وأنا لا أريد الدخان.',q:'رتّبي رحلة السعف حتى يعود غذاءً للنخلة',t:'order',
+o:[['نجمع السعف والتمر الساقط','leaf'],['تحلّلها المحلِّلات إلى سماد','germ'],['تعود المواد المغذية إلى التربة','rock'],['تمتصها جذور النخيل','palm']],no:'فكّري: ماذا يحدث للبقايا قبل أن تصل إلى التربة؟ ابدئي من جديد.',
+why:'المحلِّلات تعيد المواد المغذية إلى التربة فتستخدمها المنتجات مرة أخرى. المادة تدور في النظام البيئي ولا تنتهي.',me:'أحوّل بقايا الخضار في بيتنا إلى سماد.',
+s:[['palm',70,90,230],['palm',560,80,240],['palm',340,120,190,'h'],['leaf',250,280,60,'b'],['leaf',330,295,54,'b'],['leaf',420,280,60,'b'],['leaf',480,300,48,'b'],['seed',270,270,64,'h'],['seed',480,275,60,'h']]},
+{id:'soudah',xy:[377,729],n:'السودة في عسير',ls:'علم بيئة المجتمعات الحيوية',c:1,who:'مرشدة في الجبل',a:'a1',ic:'ever',bg:'mount',
+say:'احترق جزء من غابة العرعر بسبب نار تركها متنزهون. التربة ما زالت موجودة، والناس يريدون الدخول بسياراتهم.',q:'كيف نساعد الغابة على أن تعود؟',t:'pick',
+o:[['نحمي المكان من السيارات والرعي ونتابع نموه',1,'','shield'],['نزيل التربة المحترقة كلها',0,'التربة فيها بذور ومواد مغذية، وهي سبب سرعة التعافي.','rock'],['نزرع مكانها أشجار غابة مطيرة',0,'هذه الأشجار لا تناسب مناخ عسير، وقد تضر الأنواع المحلية.','tree']],
+why:'وجود التربة يعني تعاقبًا ثانويًا: أعشاب، ثم شجيرات، ثم أشجار. وهو أسرع من التعاقب الأولي الذي يبدأ من صخر بلا تربة.',me:'أطفئ النار تمامًا قبل أن أغادر المتنزه.',
+s:[['ever',60,120,170],['ever',610,110,180],['fire',300,220,80,'b fl'],['fire',420,235,66,'b fl'],['wood',360,270,70,'b'],['herb',260,265,60,'h'],['seed',470,265,64,'h'],['ever',320,170,120,'h'],['ever',420,195,96,'h']]},
+{id:'riyadh',xy:[570,422],n:'الرياض',ls:'المناطق الحيوية البرية',c:1,who:'مهندسة تشجير',a:'a2',ic:'tree',bg:'city',
+say:'سأزرع شارعًا كاملًا في الرياض. المطر قليل، والصيف شديد الحرارة، ولا أريد أن أهدر الماء.',q:'أي أشجار أزرع؟',t:'pick',
+o:[['السدر والسمر المحليان',1,'','tree'],['أشجار من الغابة الاستوائية المطيرة',0,'تحتاج مطرًا غزيرًا طوال السنة، وستذبل في صيف الرياض.','drop'],['صنوبر من الغابات الشمالية الباردة',0,'متكيفة مع البرد والثلج، لا مع صيف الصحراء.','ever']],
+why:'الحرارة والأمطار تحددان نباتات كل منطقة حيوية. السدر والسمر متكيفان مع الصحراء، فيعيشان بماء أقل.',me:'أزرع شجرة محلية أمام بيتنا.',
+s:[['sun',640,20,110],['tree',90,200,140,'h'],['tree',250,215,125,'h'],['tree',410,205,135,'h'],['tree',570,215,125,'h']]},
+{id:'redsea',xy:[137,425],n:'البحر الأحمر',ls:'الأنظمة البيئية المائية',c:1,who:'غوّاصة علمية',a:'a3',ic:'coral',bg:'sea',
+say:'القوارب ترمي مراسيها فوق الشعاب، فيتكسر المرجان وتهرب الأسماك. اليوم وصل قارب جديد، والقائد ينتظر نصيحتي!',q:'بماذا أنصحه؟',t:'pick',
+o:[['يربط قاربه بعوامة ثابتة بعيدة عن الشعاب',1,'','buoy'],['ينزل المرساة ببطء بين الشعاب',0,'حتى المرساة البطيئة تنجرّ مع الموج فتكسر المرجان.','anchor'],['ننقل المرجان إلى حوض زجاجي',0,'المرجان موطن لمئات الأنواع. إذا نقلناه فقدت بيتها.','fish2']],
+why:'الشعاب المرجانية من أكثر الأنظمة البيئية المائية تنوعًا، وهي هشة وبطيئة النمو. حمايتها تحمي كل من يعيش فيها.',me:'لا ألمس المرجان ولا أقف عليه.',
+s:[['coral',80,215,130],['coral',560,205,140],['coral',300,235,110],['anchor',350,60,120,'b fl'],['fish',430,110,76,'h fl'],['fish',230,90,64,'h fl'],['fish2',600,90,70,'h fl'],['fish',120,120,54,'h fl'],['turtle',340,130,90,'h fl'],['coral',430,250,90,'h']]},
+{id:'uruq',xy:[517,671],up:1,n:'عروق بني معارض',ls:'ديناميكية الجماعة الحيوية',c:2,who:'طبيبة بيطرية',a:'a1',ic:'herb',bg:'dune',
+say:'وصلت قافلة من المها العربي لإطلاقها! المحمية تكفي ١٠٠ رأس فقط، وفيها الآن ٧٠. كم رأسًا أطلق؟',q:'حرّكي المؤشر واختاري عدد المها',t:'slide',
+why:'القدرة الاستيعابية أكبر عدد تستطيع البيئة أن تدعمه مدة طويلة. إذا تجاوزته الجماعة نقص الغذاء وزاد الموت.',me:'أزور محمية قريبة وأحترم قوانينها.',s:[]},
+{id:'neom',xy:[72,262],n:'نيوم',ls:'الجماعة البشرية (السكانية)',c:2,who:'مخططة مدن',a:'a2',ic:'house',bg:'city',
+say:'هذا الرسم يبين أعمار سكان مدينة جديدة: الأطفال كثيرون في القاعدة، وكبار السن قليلون في الأعلى. وعليّ أن أخطط لها بعد عشر سنوات وعشرين سنة.',q:'ماذا أتوقع؟ وبماذا أستعد؟',t:'pick',
+o:[['العدد سيزداد: مدارس ومساكن وماء أكثر',1,'','school'],['العدد سيبقى كما هو، فلا أغيّر شيئًا',0,'انظري إلى قاعدة الرسم: الأطفال كثيرون، وسيكبرون ويكوّنون أسرًا جديدة.','equal'],['العدد سينقص، فأبني دورًا لكبار السن فقط',0,'كبار السن هنا أقل فئة. الرسم الذي تضيق قاعدته هو الذي ينذر بالنقص.','eld']],
+why:'التركيب العمري يبين عدد الأفراد في كل فئة عمرية. القاعدة العريضة تعني جماعة تنمو بسرعة، لأن كثيرًا من أفرادها لم يصلوا بعد إلى مرحلة الخصوبة.',me:'أحافظ على الماء، فهو لي ولمن يأتي بعدي.',
+x:pyr,s:[['house',20,150,150],['house',150,200,110,'h'],['school',560,150,150,'h'],['house',690,205,104,'h'],['drop',520,90,46,'h fl'],['palm',470,225,90,'h']]},
+{id:'qassim',xy:[448,339],n:'القصيم',ls:'التنوع الحيوي',c:3,who:'مزارعة تمور',a:'a3',ic:'palm',bg:'farm',
+say:'زرعت مزرعتي كلها من صنف واحد من النخيل لأن سعره أعلى. جاء مرض واحد فأصابها كلها!',q:'ماذا أفعل في الموسم القادم؟',t:'pick',
+o:[['أزرع أصنافًا متعددة من النخيل',1,'','palm'],['أزرع الصنف نفسه من جديد',0,'إذا عاد المرض أصابها كلها مرة أخرى.','germ'],['أترك الزراعة',0,'المشكلة في الصنف الواحد، ولها حل!','lock']],
+why:'التنوع الوراثي يزيد فرصة البقاء: إذا أصاب المرض صنفًا، فقد تقاومه أصناف أخرى تحمل صفات مختلفة.',me:'أتعرّف خمسة أصناف من تمور بلدي.',
+s:[['palm',60,95,220],['palm',240,115,200],['palm',420,100,215],['palm',600,120,190],['germ',130,100,60,'b fl'],['germ',310,110,54,'b fl'],['germ',490,100,60,'b fl'],['germ',660,120,50,'b fl'],['flower',150,120,40,'h'],['flower',510,125,40,'h']]},
+{id:'hail',xy:[347,266],n:'حائل',ls:'أخطار تواجه التنوع الحيوي',c:3,who:'مراقبة حياة فطرية',a:'a1',ic:'gaz',bg:'road',
+say:'مرّ طريق سريع في وسط موطن الظباء فقسمه نصفين. الغذاء في جهة، والقطيع في الجهة الأخرى!',q:'كيف نوصل بين النصفين؟',t:'pick',
+o:[['نبني جسرًا أخضر تعبر فوقه الحيوانات',1,'','gaz'],['نضع سياجًا متصلًا على جانبي الطريق',0,'السياج وحده يمنع الحوادث، لكنه يبقي القطيع معزولًا عن غذائه.','lock'],['نضع لوحة «انتبه» فقط',0,'اللوحة تنبه السائقين، لكن الموطن ما زال مقسومًا.','car']],
+why:'هذه تجزئة الموطن البيئي: تقلّ معها فرص التكاثر، ويقلّ التنوع الوراثي مع الزمن. الممرات تعيد وصل الأجزاء.',me:'أذكّر أسرتي بتخفيف السرعة قرب المحميات.',
+s:[['herb',620,120,64],['herb',690,160,56],['herb',560,170,50],['car',380,235,76],['gaz',110,120,110,'b'],['gaz',90,120,110,'h go1',470],['gaz',10,150,84,'h go1',500]]},
+{id:'salman',xy:[262,160],n:'محمية الملك سلمان',ls:'المحافظة على التنوع الحيوي',c:3,who:'خبيرة إكثار',a:'a2',ic:'ibex',bg:'mount',
+say:'صيد الوعول الجائر أوصلها إلى حافة الانقراض. عندي قطيع صغير، وأحلم أن أرى الجبال مليئة بها من جديد.',q:'رتّبي خطة العودة',t:'order',
+o:[['نحمي الموطن ونمنع الصيد','shield'],['نُكثر الوعول في مركز خاص','ibex'],['نطلقها في المحمية','rock'],['نراقبها ونعدّها كل عام','scope']],no:'إذا أطلقناها قبل حماية الموطن فستُصاد من جديد. أعيدي الترتيب.',
+why:'حماية النوع تبدأ بحماية موطنه. بعدها ينجح الإكثار وإعادة التوطين، وتخبرنا المتابعة هل تعتمد الجماعة على نفسها.',me:'أبلغ الجهة المختصة عن أي صيد مخالف.',
+s:[['ibex',360,170,110],['ibex',140,190,96,'h'],['ibex',240,215,84,'h'],['ibex',520,185,104,'h'],['ibex',640,205,88,'h'],['seed',470,275,50,'h']]},
+{id:'taif',xy:[290,585],n:'الطائف',ls:'السلوكات الأساسية',c:4,who:'طبيبة حيوان',a:'a3',ic:'monkey',bg:'mount',
+say:'قرود البابون صارت تنتظر السيارات على الطريق كل يوم، وتقفز نحو النوافذ! لم تكن تفعل هذا من قبل.',q:'ما الحل الذي يغيّر سلوكها؟',t:'pick',
+o:[['نتوقف جميعًا عن إطعامها ونغلق الحاويات',1,'','lock'],['نطعمها فاكهة صحية فقط',0,'ما زالت تحصل على مكافأة، فستعود غدًا.','food'],['نطعمها يوم الجمعة فقط',0,'المكافأة المتقطعة تجعلها تنتظر أكثر!','can']],
+why:'هذا تعلّم إجرائي شرطي: اقتربت القرود من السيارات فكوفئت بالطعام، فكررت السلوك. إذا اختفت المكافأة ضعف السلوك.',me:'لا أطعم القرود، وأخبر أسرتي بالسبب.',
+s:[['tree',620,90,190],['tree',40,110,170],['car',360,240,90,'b'],['food',330,180,50,'b fl'],['monkey',240,190,110,'b'],['monkey',480,195,100,'b'],['monkey',650,110,84,'h'],['monkey',95,130,80,'h'],['herb',400,265,54,'h']]},
+{id:'gulf',xy:[690,284],up:1,n:'ساحل الخليج العربي',ls:'السلوكات البيئية',c:4,who:'مراقبة طيور',a:'a1',ic:'flam',bg:'shore',x:'<g class="h" fill="none" stroke="#33505c" stroke-width="6" stroke-linecap="round"><path d="M440 90q18-22 32 0q16-22 32 0M530 60q15-18 27 0q13-18 27 0M545 125q15-18 27 0q13-18 27 0M620 95q12-15 22 0q11-15 22 0"/></g>',
+say:'وصلت الطيور المهاجرة إلى شاطئنا بعد رحلة طويلة! هي متعبة وجائعة، وأمامها طريق طويل. إذا لم ترتح هنا فلن تصل.',q:'اختاري كل ما يساعدها على إكمال رحلتها',t:'multi',
+o:[['نحمي مكان غذائها وراحتها',1,'','shield'],['نركض نحوها لنصورها وهي تطير',0,'كل طيران مفاجئ يستهلك طاقة خزنتها لرحلتها!','flower'],['نراقبها بالمنظار من بعيد',1,'','scope'],['نبلّغ عن صيدها المخالف',1,'','lock']],
+why:'سلوك الهجرة يزيد فرص بقاء الطيور، لأنها تنتقل إلى أماكن فيها غذاء وظروف أفضل. وله ثمن: طاقة كبيرة وأخطار في الطريق.',me:'أراقب الطيور المهاجرة بهدوء ولا أزعجها.',
+s:[['sun',330,20,90],['flam',90,190,110,'b'],['flam',110,185,130,'h'],['flam',230,215,110,'h'],['flam',330,235,96,'h'],['bird',20,285,50]]}
+];
+const CH=['مبادئ علم البيئة','المجتمعات والمناطق الحيوية','الجماعات الحيوية','التنوع الحيوي والمحافظة عليه','سلوك الحيوان'],CS=['1/1','1/2','1/3','1/4','1/5'];
+const $=i=>document.getElementById(i),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),img=k=>`<img src="${SP[k]}" alt="">`,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),cn=c=>'أولى '+ar(c[2]);
+const API="https://fjvtdpiblvunztvlocvy.supabase.co/rest/v1/rpc/",AK="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqdnRkcGlibHZ1bnp0dmxvY3Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MTAxNjQsImV4cCI6MjEwODA4NjE2NH0.xbi6NgVfe54NH7-PClPWLCxP-6yvmlSgFUoVBNS_Nes";
+const rpc=async(f,a={})=>{const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(API+'wydi_'+f,{method:'POST',signal:c.signal,headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+let M={need:15,open:{},cnt:{}},NM=null,me=null,my=[],V='1/1',sig='';
+try{me=JSON.parse(localStorage.getItem('watani-me'));if(me)V=me.c}catch{}
+const keep=()=>{try{me?localStorage.setItem('watani-me',JSON.stringify(me)):localStorage.removeItem('watani-me')}catch{}};
+const ct=(id,c=V)=>M.cnt[c]?.[id]||0,lit=(id,c=V)=>ct(id,c)>=M.need,isO=(id,c=V)=>(M.open[c]||[]).includes(id),nl=c=>L.filter(l=>lit(l.id,c)).length,mine=()=>me&&me.c===V;
+const stt=l=>lit(l.id)?'أضاء':!isO(l.id)?'لم يُفتح بعد':mine()&&my.includes(l.id)?`شاركتِ، ${ar(ct(l.id))} من ${ar(M.need)}`:`ينادي، ${ar(ct(l.id))} من ${ar(M.need)}`;
+const draw=nw=>{const n=nl(V),all=n===L.length;
+$('map').innerHTML=`<defs><clipPath id="k"><path d="${G}"/></clipPath><radialGradient id="g"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffdf8f" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient></defs>
+<path d="${G}" transform="translate(0 12)" fill="#02150f"/><path d="${G}" fill="${all?'#1d8a6c':'#114a3f'}" stroke="#2f8a74" stroke-width="3"/>
+<g clip-path="url(#k)">${L.map(l=>{const p=Math.min(1,ct(l.id)/M.need);return p?`<circle class="${l.id===nw?'new':''}" cx="${l.xy[0]}" cy="${l.xy[1]}" r="${all?230:Math.round(60+115*p)}" opacity="${p<1?(.2+.5*p).toFixed(2):1}" fill="url(#g)"/>`:''}).join('')}</g>
+${L.map(l=>{const o=lit(l.id),q=isO(l.id),d=mine()&&my.includes(l.id),[x,y]=l.xy;return `<g class="pin${o?' on':q?d?' on':'':' shut'}" data-id="${l.id}" tabindex="0" role="button" aria-label="${l.n}: ${l.ls}، ${stt(l)}"><circle class="r" cx="${x}" cy="${y}" r="30"/><circle class="hit" cx="${x}" cy="${y}" r="${o?36:30}" fill="${o?'#fff':'#0c3a31'}" stroke="${o?'#fff':q?d?'#ffeec2':'#ff7a62':'#3d7467'}" stroke-width="4"/><image href="${SP[l.ic]}" x="${x-24}" y="${y-24}" width="48" height="48" opacity="${o?1:q?.85:.45}"/><circle cx="${x}" cy="${y}" r="52" fill="transparent"/><text x="${x}" y="${l.up?y-44:y+62}" text-anchor="middle">${l.n}</text></g>`}).join('')}`;
+$('nd').textContent=ar(M.need);$('n').hidden=!n;$('n').textContent=ar(n);$('nt').textContent=!n?`${ar(L.length)} مكانًا تنتظر نور ${cn(V)}`:all?`أماكن مضيئة. أضاءت ${cn(V)} الوطن كله!`:`من ${ar(L.length)} مكانًا أضاءت في ${cn(V)}`;
+$('cls').innerHTML=CS.map(c=>`<button data-c="${c}" aria-pressed="${c===V}">${cn(c)}</button>`).join('');
+$('race').innerHTML=CS.map(c=>`<div><span>${cn(c)}</span><i>${L.map((_,j)=>`<u class="${j<nl(c)?'f':''}"></u>`).join('')}</i><span>${ar(nl(c))} من ${ar(L.length)}</span></div>`).join('');
+$('ch').innerHTML=CH.map((h,i)=>`<div><h3>${h}</h3>${L.filter(l=>l.c===i).map(l=>`<button data-id="${l.id}" class="${lit(l.id)?'on':''}">${img(l.ic)}<span>${l.ls}<small>${l.n}</small></span><em>${stt(l)}</em></button>`).join('')}</div>`).join('')};
+const card=(m='')=>{const k=$('call');
+if(!NM){k.innerHTML=img('drop')+'<strong>جارٍ الاتصال…</strong><span>تأكدي من الإنترنت.</span>';return}
+if(!me){k.innerHTML=`<form id="in"><strong>ادخلي باسمكِ لتلبّي النداء</strong><select id="ic" aria-label="الشعبة"><option value="">الشعبة</option>${CS.map(c=>`<option value="${c}">${cn(c)}</option>`).join('')}</select><select id="im" aria-label="الاسم" disabled><option value="">اختاري الشعبة أولًا</option></select><button class="go">دخول</button></form>`;return}
+const nx=L.find(l=>isO(l.id,me.c)&&!my.includes(l.id));
+k.innerHTML=(nx?`${img(nx.a)}<strong>${nx.who} تناديكِ يا ${esc(me.n.split(' ')[0])} من ${nx.n}</strong><span>${nx.ls}</span><button class="go" data-id="${nx.id}">لبّي النداء</button>`:`${img('sun')}<strong>أهلًا ${esc(me.n.split(' ')[0])}</strong><span>${my.length?'شاركتِ في كل الدروس المفتوحة. انتظري النداء القادم.':'لا يوجد نداء مفتوح الآن. تفتحه معلمتكِ وقت الدرس.'}</span>`)+`<button class="lk" id="ot">لستُ ${esc(me.n.split(' ').slice(0,2).join(' '))}، تغيير الاسم</button>${m}`};
+$('call').addEventListener('change',e=>{if(e.target.id!=='ic')return;const c=e.target.value,s=$('im');s.disabled=!c;s.innerHTML=`<option value="">${c?'اختاري اسمكِ':'اختاري الشعبة أولًا'}</option>`+(NM[c]||[]).map(n=>`<option>${esc(n)}</option>`).join('')});
+$('call').addEventListener('submit',async e=>{e.preventDefault();const c=$('ic').value,n=$('im').value;if(!c||!n)return;const b=e.target.querySelector('.go');b.disabled=true;b.textContent='جارٍ الدخول…';try{my=await rpc('me',{p_cls:c,p_name:n});me={c,n};V=c;keep();card();draw()}catch{b.disabled=false;b.textContent='لم يتم الاتصال. حاولي مرة أخرى'}});
+const put=(m,nw)=>{const x=JSON.stringify(m);if(x===sig&&!nw)return;sig=x;const c=JSON.stringify([m.open]);const ch=c!==put.c;put.c=c;M=m;draw(nw);if(ch&&me)card()};
+const BG={desert:['#8fd0e8','#ffe3b8','#dba35f','#c5863f'],dune:['#f4b183','#ffe0b0','#e2a055','#c97f36'],farm:['#8fd6ee','#e6f7ee','#7fb05a','#8a5a34'],mount:['#9cc9ec','#e3f0fa','#6d8f73','#4f7458'],city:['#8ecbea','#f3ead8','#b9c4c0','#d9c39a'],road:['#96cfe9','#fbe6c4','#dcae6d','#d09a55'],sea:['#1aa3c4','#0a5f93','#0a4f7c','#e2c992'],shore:['#8fd3ee','#f5ecd6','#e6cc98','#d8b985']};
+const bg=k=>{const[a,b,c,d]=BG[k];let m='';
+if(k==='mount')m='<path d="M0 260 L130 90 L230 200 L360 60 L500 210 L640 80 L800 240V370H0z" fill="#8fa8b8"/><path d="M360 60 L500 210 L430 250z M130 90 L230 200 L170 240z M640 80 L800 240 L700 260z" fill="#768fa1"/>';
+if(k==='desert')m='<path d="M250 260V120q0-26 30-26h24q26 0 26 30v28q0 16 14 16h20q18 0 18-22v-30q0-24 28-24h30q30 0 30 30V260z" fill="#c9814a"/><path d="M400 260V146q14-54 40-54h20q-16 40-16 168z" fill="#e2a267"/>';
+if(k==='city')m='<g fill="#7fa3b5"><path d="M330 250V70l16-50 16 50v180z"/><path d="M430 250V60q24-40 48 0v190z"/><rect x="280" y="140" width="44" height="110"/><rect x="490" y="120" width="46" height="130"/><rect x="376" y="160" width="46" height="90"/></g><path d="M438 72q16-24 32 0z" fill="#d6e6ec"/>';
+if(k==='sea')m='<g fill="#fff" opacity=".13"><path d="M120 0h70L90 370H-40z"/><path d="M380 0h60l-60 370H270z"/><path d="M620 0h80l10 370H590z"/></g>';
+const gr=k==='shore'?`<path d="M0 230 Q260 190 520 370H0z" fill="${c}"/><path d="M0 230 Q300 180 800 210V370H500 Q300 230 0 240z" fill="#2f9dc0"/><path d="M0 245 Q300 215 540 370H0z" fill="${c}"/><path d="M430 262q30-9 60 0M600 250q34-9 68 0M560 310q34-9 68 0M690 335q30-9 60 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>`:k==='road'?`<path d="M0 190 Q400 150 800 190V370H0z" fill="${c}"/><path d="M330 175h140l60 195H270z" fill="#4b5560"/><path d="M394 190h12v30h-12z M392 240h16v40h-16z M390 305h20v50h-20z" fill="#fff"/><g class="h"><path d="M150 220 Q400 70 650 220 L700 235 Q400 130 110 235z" fill="#4f9a55"/><path d="M110 235 Q400 130 700 235 L690 262 Q400 160 120 262z" fill="#9c8468"/></g>`:`<path d="M0 230 Q200 ${k==='dune'?150:205} 420 235 T800 215V370H0z" fill="${c}"/><path d="M0 300 Q240 255 480 300 T800 285V370H0z" fill="${d}"/>`;
+return `<linearGradient id="sk" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect width="800" height="370" fill="url(#sk)"/>${m}${gr}`};
+const ani=(c,d,h)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -34 100 112"><g><path d="M20 30Q40 22 66 28Q74 34 70 46L68 76h-6l-2-24Q46 56 32 50L30 76h-6l-4-28Q12 40 20 30z" fill="${c}"/><path d="M26 46q16 10 34 4l1 5q-16 4-31-2z" fill="#fff6e6"/><path d="M24 30L12 8Q2 8-7 20L3 25L16 44z" fill="${c}"/><path d="M12 8l9 2-7 5z" fill="${d}"/><circle cx="4" cy="15" r="1.8" fill="#201510"/><path d="M-7 20l6-6 3 9zM24 66h6v10h-6zM62 66h6v10h-6z" fill="${d}"/>${h}<path d="M70 33q7 4 5 13" stroke="${d}" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`);
+SP.gaz=ani('#c98a4b','#5a3a26','<path d="M8 8Q8-8 17-20M12 8Q14-6 24-16" stroke="#3a2a20" stroke-width="3" fill="none" stroke-linecap="round"/>');
+SP.ibex=ani('#9a6b43','#4a3120','<path d="M7 9Q4-22 28-28Q50-28 52-6M13 9Q14-14 32-18Q46-16 45 0" stroke="#4a3524" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-1 24q0 9 4 12l3-9z" fill="#4a3120"/>');
+const oryx=(x,y,z,f)=>`<g transform="translate(${x} ${y}) scale(${f?-z:z} ${z})"><path d="M20 30 Q40 22 66 28 Q74 34 70 46 L68 74h-6l-2-22 Q46 56 32 50 L30 74h-6l-4-26 Q12 40 20 30z" fill="#fffaf0"/><path d="M24 30 L10 10 Q2 10 -6 22 L4 24 L16 42z" fill="#fffaf0"/><path d="M-6 22l6-7 4 8z M24 60h6v14h-6z M62 60h6v14h-6z" fill="#5a3a26"/><path d="M8 11 Q18 -16 40 -30 M13 12 Q24 -12 46 -24" stroke="#3a2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M71 34q8 10 5 24" stroke="#5a3a26" stroke-width="3" fill="none"/></g>`;
+const herd=v=>{const n=7+Math.round(v/10),bad=v>30;let h='';for(let i=0;i<9;i++)h+=`<image href="${SP.herb}" x="${40+i*84}" y="${292+i%2*16}" width="46" height="46" style="opacity:${bad&&i%4?.08:1};transition:opacity .4s"/>`;for(let i=0;i<n;i++)h+=oryx(70+(i%7)*104+(i>6?46:0),i>6?250:190,i>6?.95:.8,i%3===1);return h};
+const scene=l=>`<svg viewBox="0 0 800 370" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${bg(l.bg)}${l.x||''}<g id="hd">${l.t==='slide'?herd(0):''}</g>${l.s.map(([k,x,y,z,c='',dx])=>`<g class="${c}"${dx?` style="--dx:${dx}px"`:''}><image href="${SP[k]}" x="${x}" y="${y}" width="${z}" height="${z}"/></g>`).join('')}<rect class="dk" width="800" height="370" fill="#04201b" opacity=".42"/></svg><span id="pl">${l.n}</span><button id="cl">إغلاق</button>`;
+let cur,pick=[],ord=[],busy=0;
+const mix=a=>{a=a.map((x,i)=>[x,i]);for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const note=t=>`<p style="font-size:19px;font-weight:700">${t}</p>`;
+const open=id=>{cur=L.find(l=>l.id===id);pick=[];ord=cur.o?mix(cur.o):[];if(cur.t==='order'&&ord.every(([,i],k)=>i===k))ord.reverse();$('st').className=lit(id,me?.c||V)?'ok':'';$('st').innerHTML=scene(cur);
+const c=me?.c,w=!me?'ادخلي باسمكِ أولًا من الصفحة الرئيسية.':my.includes(id)?`شاركتِ في هذا الدرس. أجابت حتى الآن ${ar(ct(id,c))} من ${ar(M.need)} إجابة صحيحة في ${cn(c)}.`:!isO(id,c)?'هذا المكان لم يُفتح بعد. تفتحه معلمتكِ وقت الدرس.':'';
+$('bd').innerHTML=`<div class="say">${img(cur.a)}<div><small>${cur.who}، ${cur.n}</small><p>${cur.say}</p></div></div>`+(w?note(w):`<h3>${cur.q}</h3><div id="op"></div><p id="ms" role="status" hidden></p><div class="bts" id="sb"><button class="go" id="sn" disabled>أرسلي إجابتي</button><span style="align-self:center">لكِ إجابة واحدة، فتأكدي قبل الإرسال.</span></div><div id="dn" hidden></div>`);if(!w)ops();if(!$('dg').open)$('dg').showModal();$('dg').scrollTop=0};
+const rdy=()=>{const t=cur.t;$('sn').disabled=busy||!(t==='slide'?+$('rn').value>0:t==='order'?pick.length===cur.o.length:pick.length>0)};
+const ops=()=>{const t=cur.t;$('op').innerHTML=t==='slide'?`<div class="rg"><label for="rn">عدد المها الذي سنطلقه</label><input type="range" id="rn" min="0" max="60" step="10" value="0"><output id="ro">حرّكي المؤشر. في المحمية الآن ٧٠، وهي تكفي ١٠٠</output></div>`
+:ord.map(([o,i])=>{const p=pick.indexOf(i);return `<button data-o="${i}" aria-pressed="${p>=0}">${img(t==='order'?o[1]:o[3])}<span>${o[0]}</span>${t==='order'&&p>=0?`<b class="num">${ar(p+1)}</b>`:''}</button>`}).join('');rdy()};
+const right=()=>cur.t==='slide'?'نطلق من ١٠ إلى ٣٠ رأسًا حتى لا يتجاوز العدد ١٠٠':(cur.t==='order'?cur.o.map(o=>o[0]):cur.o.filter(o=>o[1]).map(o=>o[0])).join(cur.t==='order'?'، ثم ':'، ');
+const fin=(ok,m)=>{const id=cur.id,c=ct(id,me.c),d=$('dn');$('st').className=ok?'ok':'no';$('op').hidden=true;$('ms').hidden=true;$('sb').hidden=true;$('bd').querySelector('h3').hidden=true;d.hidden=false;
+let w='';if(!ok){if(cur.t==='pick')w=cur.o[pick[0]][2];else if(cur.t==='multi')w=cur.o[pick.find(i=>!cur.o[i][1])]?.[2]||'اخترتِ بعض الإجراءات المفيدة، وبقي غيرها.';else if(cur.t==='order')w=cur.no.replace(/\s*(ابدئي من جديد|أعيدي الترتيب)\.$/,'');else w='العدد تجاوز ما تكفيه المحمية.'}
+d.innerHTML=`<h3>${ok?`إجابة صحيحة! زاد النور في ${cur.n}`:`شكرًا لمشاركتكِ، هذه ليست الإجابة الصحيحة`}</h3>${ok?'':`<p>${w}</p><p id="rg">الإجابة الصحيحة: ${right()}.</p>`}<div class="k"><strong>من الدرس: ${cur.ls}</strong>${cur.why}</div><p><strong>خطوتي لوطني:</strong> ${cur.me}</p><p><strong>${c>=M.need?`أضاء ${cur.n} في خريطة ${cn(me.c)}!`:`${ar(c)} من ${ar(M.need)} إجابة صحيحة في ${cn(me.c)}، ${c?'والنور يكبر':'والنور ينتظر زميلاتكِ'}.`}</strong></p><div class="bts"><button class="go" id="li">شاهدي الخريطة</button></div>`;$('dg').scrollTo({top:0,behavior:'smooth'});$('li').focus({preventScroll:true})};
+const send=async()=>{if(busy)return;busy=1;$('sn').disabled=true;$('sn').textContent='جارٍ الإرسال…';const t=cur.t,a=t==='slide'?$('rn').value:t==='multi'?[...pick].sort().join(''):pick.join(''),id=cur.id;let e='';
+try{const r=await rpc('send',{p_cls:me.c,p_name:me.n,p_place:id,p_a:a});if('right'in r){my.push(id);V=me.c;put(r.map,r.right?id:null);card();fin(r.right)}else{if(r.need==='done'){my.push(id);card();draw()}e={done:'شاركتِ في هذا الدرس من قبل، ولكل طالبة مشاركة واحدة.',closed:'أغلقت المعلمة هذا المكان.',name:'لم نجد اسمكِ في القائمة. أخبري معلمتكِ.'}[r.need]||'لم تُرسل الإجابة. حاولي مرة أخرى.'}}catch{e='لم يتم الاتصال. تأكدي من الإنترنت ثم أرسلي مرة أخرى.'}
+busy=0;if(e){$('ms').hidden=false;$('ms').textContent=e;$('sn').textContent='أرسلي إجابتي';rdy()}};
+$('bd').addEventListener('input',e=>{if(e.target.id!=='rn')return;const v=+e.target.value;$('ro').textContent=`نطلق ${ar(v)}، فيصير في المحمية ${ar(70+v)}، وهي تكفي ١٠٠`;$('hd').innerHTML=herd(Math.min(v,30));rdy()});
+$('bd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sn')return send();if(b.id==='li'){$('dg').close();$('mapw').scrollIntoView({block:'center',behavior:'smooth'});return}
+if(b.dataset.o==null||busy)return;const i=+b.dataset.o,p=pick.indexOf(i);if(cur.t==='pick')pick=[i];else p<0?pick.push(i):pick.splice(p,1);ops();$('op').querySelector(`[data-o="${i}"]`).focus()});
+$('st').addEventListener('click',e=>{if(e.target.id==='cl')$('dg').close()});
+const op=e=>{const o=e.target.closest('#ot');if(o){me=null;my=[];keep();card();draw();return}const x=e.target.closest('[data-id]');if(x)open(x.dataset.id)};for(const i of['map','call','ch'])$(i).addEventListener('click',op);
+$('map').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op(e)}});
+$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){V=b.dataset.c;draw()}});
+let tc='',A=[],bc='1/1',see='';
+const adm=async(o='board',p={})=>{const r=await rpc('adm',{p_tc:tc,p_op:o,p});if(!r.ok)throw r.need||'no';A=r.ans;put(r.map);brd()};
+const brd=()=>{$('lg').hidden=true;$('bo').hidden=false;const N=NM?.[bc]||[],at=A.filter(a=>a[0]===bc);
+$('bo').innerHTML=`<p>افتحي مكان الدرس وقت الشرح، فتشارك كل طالبة مرة واحدة. أغلقيه إذا انتهى الوقت.</p><div class="cls">${CS.map(c=>`<button data-b="${c}" aria-pressed="${c===bc}">${cn(c)}</button>`).join('')}</div><p><strong>${cn(bc)}:</strong> ${ar(N.length)} طالبة، وأضاءت ${ar(nl(bc))} من ${ar(L.length)} مكانًا.</p>${L.map(l=>{const x=at.filter(a=>a[2]===l.id),g=x.filter(a=>a[3]).length,q=isO(l.id,bc),gr=(t,ns,r)=>ns.length?`<h3>${t} (${ar(ns.length)})</h3>${ns.map(n=>`<span>${esc(n)}${r?`<button data-ag="${esc(n)}">محاولة جديدة</button>`:''}</span>`).join('')}`:'';
+return `<div class="pl" data-p="${l.id}"><div><b>${l.ls}</b><small>${l.n}</small></div><div><strong>${ar(g)} من ${ar(M.need)}</strong><small>${lit(l.id,bc)?'أضاء، ':''}شاركت ${ar(x.length)}، وأخطأت ${ar(x.length-g)}</small></div><div class="bts"><button class="sw" data-sw="${q?0:1}" aria-pressed="${q}">${q?'مفتوح، أغلقيه':'مغلق، افتحيه'}</button><button class="alt" data-all="1">افتحيه لكل الشعب</button><button class="alt" data-see="1" aria-expanded="${see===l.id}">الأسماء</button></div>${see===l.id?`<div class="nm">${gr('أجابت إجابة صحيحة',x.filter(a=>a[3]).map(a=>a[1]))}${gr('أخطأت',x.filter(a=>!a[3]).map(a=>a[1]),1)}${gr('لم تشارك بعد',N.filter(n=>!x.some(a=>a[1]===n)))}</div>`:''}</div>`}).join('')}<label style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px">عدد الإجابات الصحيحة ليضيء المكان <select id="nv" style="width:100px">${Array.from({length:30},(_,i)=>`<option value="${i+1}"${i+1===M.need?' selected':''}>${ar(i+1)}</option>`).join('')}</select></label>`};
+const say=t=>{$('be').textContent=t},go=async(...a)=>{say('');try{await adm(...a)}catch(e){say(e==='wait'?'محاولات كثيرة. انتظري عشر دقائق ثم حاولي.':e==='no'?'الرقم غير صحيح.':'لم يتم الاتصال. حاولي مرة أخرى.')}};
+$('lg').addEventListener('submit',e=>{e.preventDefault();tc=$('tc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));$('tc').value='';go()});
+$('bo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.closest('.pl')?.dataset.p,d=b.dataset;if(d.b){bc=d.b;see='';brd()}else if(d.see){see=see===p?'':p;brd()}else if(d.sw)go('open',{cls:bc,place:p,v:d.sw==='1'});else if(d.all)go('open',{place:p,v:true});else if(d.ag)go('again',{cls:bc,name:d.ag,place:p})});
+$('bo').addEventListener('change',e=>{if(e.target.id==='nv')go('need',{v:+e.target.value})});
+const route=()=>{const b=location.hash==='#board';$('board').hidden=!b;$('home').hidden=b;$('bn').hidden=b;scrollTo(0,0)};addEventListener('hashchange',route);route();
+const tick=async()=>{if(document.hidden)return;try{if(!$('board').hidden){if(tc&&!$('bo').hidden&&document.activeElement?.id!=='nv')await adm()}else put(await rpc('map'))}catch{}};
+draw();card();
+(async()=>{for(let n=0;!NM;n++){try{const r=await rpc('init');NM=r.names;delete r.names;if(me&&!NM[me.c]?.includes(me.n)){me=null;keep()}if(me)my=await rpc('me',{p_cls:me.c,p_name:me.n});put(r);draw();card();if(!$('bo').hidden)brd()}catch{NM=null;await new Promise(r=>setTimeout(r,Math.min(15000,2000*(n+1))))}}setInterval(tick,8000)})();
+}
+</script></body></html>
